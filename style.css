@@ -1,0 +1,71 @@
+/* ===== Smooth Scroll ===== */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ===== Navbar Scroll Effect ===== */
+#navbar.scrolled {
+  background: rgba(15, 31, 61, 0.98);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+/* ===== Bar Chart Animation ===== */
+.bar-grow {
+  animation: barGrow 1.2s ease-out forwards;
+}
+
+@keyframes barGrow {
+  from { width: 0% !important; }
+  to { width: attr(data-width); }
+}
+
+/* ===== Trend Chart Animation ===== */
+.trend-chart svg polyline:first-child {
+  stroke-dasharray: 400;
+  stroke-dashoffset: 400;
+  animation: drawLine 2s ease-out forwards;
+}
+
+.trend-chart svg polyline:last-child {
+  stroke-dasharray: 400;
+  stroke-dashoffset: 400;
+  animation: drawLine 2s ease-out 0.3s forwards;
+}
+
+@keyframes drawLine {
+  to { stroke-dashoffset: 0; }
+}
+
+/* ===== Section Entry Animation ===== */
+.animate-on-scroll {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.animate-on-scroll.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== Form Focus ===== */
+input:focus, textarea:focus, select:focus {
+  box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.15);
+}
+
+/* ===== Mobile Menu ===== */
+#mobileMenu.show {
+  display: block !important;
+}
+
+/* ===== Responsive Fine-Tuning ===== */
+@media (max-width: 768px) {
+  .trend-chart svg {
+    height: 60px;
+  }
+}
+
+/* ===== Testimonial Quote Marks ===== */
+blockquote::before {
+  content: '';
+}
